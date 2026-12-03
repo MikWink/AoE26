@@ -8,7 +8,9 @@ using namespace std;
 
 int main(){
     
-    cout << day1::part1() << endl;
+    cout << "Day 1:" << endl;
+    cout << "Part 1: " << day1::part1() << endl;
+    cout << "Part 2: " << day1::part2() << endl;
 
     return 0;
 }
