@@ -1,10 +1,12 @@
 from utils import get_puzzle_input
 import days.day_1 
+import days.day_2
 
 
 
 def main():
-    run_day(days.day_1, 1, True)
+    run_day(days.day_1, 1, False)
+    run_day(days.day_2, 2, False)
     
 
 def run_day(f, n, debug=False):
