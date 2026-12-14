@@ -13,8 +13,6 @@ def part1(puzzle_input, debug=False):
                 
     if debug: [print(row) for row in grid]
     
-    result = 0
-    
     for y,row in enumerate(grid):
         for x,element in enumerate(row):
             if element == 1:
@@ -48,8 +46,59 @@ def check_for_square(x, y, grid, debug):
         if debug: print()
     
     return count
+
     
 def part2(puzzle_input, debug=False):
     result = 0
     
+    grid = []
+    for line in puzzle_input:
+        row = []
+        for symbol in line:
+            if symbol == ".":
+                row.append(0)
+            else:
+                row.append(1)
+        grid.append(row)
+                
+                
+    if debug: [print(row) for row in grid]
+    if debug: print()
+    
+    for i in range(len(grid)):
+        for k in range(len(grid[0])):
+            if grid[i][k] == 1:
+                result += check_diagonal(k, i, grid, debug)
+                
+    
     return result
+
+
+def check_diagonal(x1, y1, grid, debug):
+    count = 0
+    for y2 in range(len(grid)):
+        for x2 in range(len(grid[0])):
+            if x2 > x1 and y2 >= y1:
+                a = x2 - x1 
+                b = y2 - y1
+                
+                x3 = x2 - b
+                y3 = y2 + a
+                
+                x4 = x3 - a
+                y4 = y3 - b
+                
+                if (x3 < 0 or x4 < 0 or y3 < 0 or y4 < 0) or (x3 >= len(grid[0]) or x4 >= len(grid[0]) or y3 >= len(grid) or y4 >= len(grid)):
+                    continue
+                
+                if debug: print(f"({x1},{y1})\t({x2},{y2})\n{grid[y1][x1]}\t{grid[y2][x2]}\n({x4},{y4})\t({x3},{y3})\n{grid[y4][x4]}\t{grid[y3][x3]}\n")
+                if grid[y1][x1] == 1 and grid[y2][x2] == 1 and grid[y3][x3] == 1 and grid[y4][x4] == 1:
+                    if debug: print("Count ++")
+                    count +=1
+                
+                
+            
+    if debug: [print(row) for row in grid]
+    if debug: print(f"Count: {count}")
+    
+    return count
