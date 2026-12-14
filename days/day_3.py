@@ -79,6 +79,10 @@ def check_diagonal(x1, y1, grid, debug):
     for y2 in range(len(grid)):
         for x2 in range(len(grid[0])):
             if x2 > x1 and y2 >= y1:
+                
+                if grid[y2][x2] != 1:
+                    continue
+                
                 a = x2 - x1 
                 b = y2 - y1
                 
